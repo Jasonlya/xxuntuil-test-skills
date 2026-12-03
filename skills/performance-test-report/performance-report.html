@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>性能测试分析报告 - 登录页</title>
+  <style>
+    :root { --primary: #1a5276; --secondary: #2e86ab; --border: #d5d8dc; --bg: #f8f9fa; --text: #2c3e50; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; color: var(--text); max-width: 900px; margin: 0 auto; padding: 24px; background: #fff; }
+    h1 { color: var(--primary); font-size: 1.75rem; border-bottom: 2px solid var(--secondary); padding-bottom: 8px; margin-top: 0; }
+    h2 { color: var(--secondary); font-size: 1.25rem; margin-top: 28px; margin-bottom: 12px; }
+    p { margin: 0 0 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--bg); color: var(--primary); font-weight: 600; }
+    ul, ol { margin: 0 0 12px; padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    .figure { margin: 20px 0; padding: 12px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); }
+    .figure img { max-width: 100%; height: auto; display: block; border-radius: 4px; }
+    .figure .caption { margin-top: 10px; font-size: 0.9rem; color: #555; }
+    .meta { font-size: 0.9rem; color: #666; margin-bottom: 24px; }
+    .metric-table { margin: 12px 0; font-size: 0.9rem; }
+    .metric-table th, .metric-table td { padding: 6px 10px; }
+    @media print { body { max-width: none; } .figure { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <h1>性能测试分析报告 - 登录页</h1>
+  <p class="meta">测试对象：登录页 HTTP 请求；工具：Apache JMeter；报告基于聚合报告截图与指标生成。</p>
+
+  <h2>一、测试概述</h2>
+  <p><strong>测试场景</strong>：登录接口（HTTP请求-登录）负载测试。</p>
+  <p><strong>测试工具</strong>：Apache JMeter，使用聚合报告（Aggregate Report）汇总结果。</p>
+  <p><strong>样本量</strong>：共 3000 次请求。</p>
+  <p><strong>主要结论概览</strong>：错误率 0%，满足可用性要求；平均响应时间 876ms，P99 达 2556ms，存在明显长尾；吞吐量 102.8 req/s。若业务对标互联网登录体验（500ms 以内为佳），当前响应时间偏高一档，建议从应用与后端链路做优化并复测。</p>
+
+  <h2>二、测试结果截图与说明</h2>
+  <div class="figure">
+    <img src="screenshots/login-aggregate.png" alt="JMeter 聚合报告 - 登录请求">
+    <p class="caption"><strong>图1 JMeter 聚合报告（登录）</strong>。图中可见：样本数 3000；平均值 876ms，中位数 676ms；90%/95%/99% 百分位分别为 1416ms、1682ms、2556ms；最小 458ms，最大 2711ms；异常率 0.00%；吞吐量 102.8 req/sec；接收 131.14 KB/s，发送 87.36 KB/s。箭头高亮项为 90% 百分位、异常%、吞吐量。</p>
+  </div>
+  <p>若上图无法显示，请将本次压测的「聚合报告」截图保存为 <code>screenshots/login-aggregate.png</code> 后重新打开本报告。</p>
+
+  <h2>三、性能瓶颈分析</h2>
+  <p>基于本次聚合报告数据，可能存在的性能瓶颈如下：</p>
+  <table>
+    <thead>
+      <tr><th>现象 / 指标</th><th>可能原因</th><th>依据或备注</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>响应时间长尾明显：P99(2556ms) 远高于中位数(676ms)</td>
+        <td>部分请求遭遇慢路径：如偶发 GC、锁竞争、DB/缓存抖动、连接池等待</td>
+        <td>聚合报告中 99% 百分位 2556ms，最大值 2711ms；中位数与平均值(876ms) 的差距也说明存在拖尾请求</td>
+      </tr>
+      <tr>
+        <td>平均响应时间 876ms，高于互联网登录常见目标(500ms 内)</td>
+        <td>服务端处理或下游调用偏慢；未做/未命中缓存；存在慢 SQL 或外部接口</td>
+        <td>行业参考：互联网类登录 500ms 以内为佳；当前均值已超，P90/P95 均在 1.4s～1.7s</td>
+      </tr>
+      <tr>
+        <td>吞吐量 102.8 req/s，未提供并发与目标对比</td>
+        <td>若业务需要更高 TPS，可能受限于应用线程池、DB 连接池或单机处理能力</td>
+        <td>图中 Throughput 102.8 req/sec；需结合并发数与业务目标判断是否已达瓶颈</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>说明</strong>：错误率 0.00%，满足常见成功率要求（≥99.4%），无功能性失败导致的性能误判。当前未提供服务器资源（CPU/内存/IO）与中间件（JVM、连接池）监控，若后续有相关截图，可进一步按「操作系统 → 中间件 → 数据库 → 应用」做分层瓶颈定位。</p>
+
+  <h2>四、优化建议</h2>
+  <p>建议从以下方面进行优化（按优先级与层次组织）：</p>
+  <ul>
+    <li><strong>应用层</strong>：排查登录链路中的慢方法（如鉴权、会话创建、日志/审计），对热点路径做耗时分析；考虑对登录结果或会话做短时缓存，降低重复计算与 DB 压力。</li>
+    <li><strong>数据库与缓存</strong>：检查登录相关 SQL 是否存在全表扫描或缺失索引；评估 Redis/本地缓存对用户信息、权限等查询的命中率，减少 DB 访问。</li>
+    <li><strong>中间件与连接</strong>：检查应用线程池、DB 连接池配置是否过小导致等待；观察 JVM GC 与 FULL GC 频率，若存在频繁 GC 可适当调整堆与 GC 策略。</li>
+    <li><strong>监控与复测</strong>：在相同并发与场景下补充服务器 CPU/内存/磁盘 IO 与 JVM、DB 监控，便于定位是资源瓶颈还是应用/DB 瓶颈；优化后对登录接口做回归压测，对比 RT 与 TPS。</li>
+  </ul>
+
+  <h2>五、总结与后续建议</h2>
+  <p>本次登录页压测共 3000 样本，<strong>错误率为 0</strong>，系统在测试负载下稳定可用。主要风险在于<strong>响应时间偏长且长尾明显</strong>：平均 876ms、P99 约 2.5s，若面向 C 端或对标「500ms 内」的体验标准，仍有优化空间。吞吐量 102.8 req/s 可作为当前配置下的基线，需结合业务预期并发与目标 TPS 判断是否满足上线或扩容需求。</p>
+  <p><strong>建议后续</strong>：（1）按上述优化建议逐项排查并优化登录链路与资源/中间件配置；（2）在测试环境补充资源与中间件监控后做一次对比压测；（3）优化后再次执行相同场景，重点对比平均响应时间、P95/P99 与吞吐量，并输出对比结论后再考虑上线或扩容。</p>
+
+</body>
+</html>

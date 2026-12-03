@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Jasonlya/xxuntuil-test-skills/actions/workflows/check.yml"><img src="https://github.com/Jasonlya/xxuntuil-test-skills/actions/workflows/check.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="./skills/"><img src="https://img.shields.io/badge/skills-2-blue" alt="Skills"></a>
+  <a href="./skills/"><img src="https://img.shields.io/badge/skills-12-blue" alt="Skills"></a>
   <img src="https://img.shields.io/badge/deps-0-brightgreen" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/python-3.8%2B-3776AB" alt="Python 3.8+">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
@@ -31,11 +31,21 @@ Three admission criteria. Miss one and it does not get in: **a fixed output form
 | Skill | What it solves | Trigger phrases | Version |
 |---|---|---|---|
 | [c2d-case-writing](./skills/c2d-case-writing/README.md) | Image-validation test cases for design-to-code (C2D): every case carries a real image URL plus a statement of why that image triggers the rule | C2D image validation, MasterGo image export | `v0.1.0` |
-| [requirement-analysis](./skills/requirement-analysis/README.md) | Requirement analysis: four deliverables — function points, requirement test analysis, evidence ledger (every conclusion traced to a location and a verbatim quote), and open questions. The output shape is defined by a schema, so downstream tools can parse it directly | Requirement analysis, requirement review, requirement clarification, how to test this feature | `v0.3.0` |
+| [requirement-analysis](./skills/requirement-analysis/README.md) | Requirement analysis: function points, requirement test analysis, evidence and open questions, with every conclusion traced to a verbatim quote | Requirement analysis, requirement review, requirement clarification | `v0.3.0` |
+| [doc-based-testcase-generator](./skills/doc-based-testcase-generator/README.md) | Generate structured test cases from PRDs, requirement docs and API specs | generate test cases from document, PRD to test cases | `v0.1.0` |
+| [ai-test-workflow-toolbox-skill](./skills/ai-test-workflow-toolbox-skill/README.md) | One entry point for Bug, log, SQL, regression and Prompt analysis workflows | AI test toolbox, Bug+log+SQL linked analysis | `v1.0.0` |
+| [sql-analysis-workflow](./skills/sql-analysis-workflow/README.md) | Eight-step first-pass SQL performance risk analysis with P0/P1/P2 and verification methods | analyze SQL, slow query, explain, deep pagination | `v1.0.0` |
+| [log-analysis-workflow](./skills/log-analysis-workflow/README.md) | Seven-step structured log triage: keywords, exception types, call chains, modules and risk levels | analyze logs, traceId, ERROR triage | `v1.0.0` |
+| [bug-analysis-workflow](./skills/bug-analysis-workflow/README.md) | Fixed ten-section Bug analysis report with log/SQL directions, regression scope and risk level | analyze Bug, defect triage, regression scope | `v1.0.0` |
+| [mobile-app-autotest](./skills/mobile-app-autotest/README.md) | Generate maintainable Appium assets for Android/iOS native and hybrid apps | App automation, Appium, Android/iOS testing | `v0.1.0` |
+| [jmeter-script-writer](./skills/jmeter-script-writer/README.md) | Generate and refactor JMeter .jmx scripts with thread groups, assertions and parameterization | JMeter, load test script, API performance test | `v0.1.0` |
+| [qa-architect-requirement-specialist](./skills/qa-architect-requirement-specialist/README.md) | Deep requirement decomposition, state machines, test points and a developer checklist | requirement analysis, PRD decomposition, image requirements | `v0.1.0` |
+| [performance-test-report](./skills/performance-test-report/README.md) | Turn performance screenshots into a structured HTML analysis report | performance test report, load test screenshots | `v0.1.0` |
+| [prd-to-xmind-testcases](./skills/prd-to-xmind-testcases/README.md) | Turn PRDs into Markdown outlines that import cleanly into XMind | PRD to XMind, mind-map test cases | `v0.1.0` |
 
 Planned (not written yet, deliberately kept out of the table): test strategy, case review, API contract testing, flaky-test triage.
 
-The bias is **few but solid**. Ten "looks complete" skills are worth less than a handful that each carry measured results and a gate. Full rules in [CONTRIBUTING.md](./CONTRIBUTING.md).
+The bias is **few but solid**. Count is not the goal: every skill must carry a fixed output format, measured results and a machine-checkable gate, or it does not get in. Twelve are included so far, covering requirement analysis, case design, focused triage, automation and reporting. Full rules in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## What a skill looks like
 
@@ -148,7 +158,15 @@ Repo-level (macOS · Python 3.13 · 2026-11-26):
 | Same script on the healthy repo | 0 E / 0 W, exit 0 |
 | CI (push and PR) | Same script as local; latest run passed |
 
-Each skill's own measurements live on its detail page — e.g. [c2d-case-writing's gates and fixtures](./skills/c2d-case-writing/README.md#实测记录) (template passes with zero errors; a broken sample is blocked with 11 errors; all 13 fixtures return 200).
+Bulk addition (macOS · Python 3.13 · 2026-12-03):
+
+| Scenario | Result |
+|---|---|
+| `check_output.py` of the 10 new skills, run on their positive samples | All passed, exit 0 |
+| Same gates, run on minimal bad samples with missing sections / forbidden phrases | All blocked, exit 1 |
+| Full `check_repo.py` across all 12 skills | 0 E / 0 W, index and badge in sync, exit 0 |
+
+Each skill's own measurements live on its detail page — e.g. [c2d-case-writing's gates and fixtures](./skills/c2d-case-writing/README.md#实测记录) (template passes with zero errors; a broken sample is blocked with 11 errors; all 13 fixtures return 200) and [sql-analysis-workflow's positive/negative runs](./skills/sql-analysis-workflow/README.md#实测记录).
 
 **What is not here**: no with-skill vs without-skill quality comparison has been run, so this README claims no percentage improvements.
 
@@ -157,6 +175,7 @@ Each skill's own measurements live on its detail page — e.g. [c2d-case-writing
 | Document | When to read it |
 |---|---|
 | [skills/c2d-case-writing/README.md](./skills/c2d-case-writing/README.md) | You want to use that skill; full description and measurements |
+| [skills/sql-analysis-workflow/README.md](./skills/sql-analysis-workflow/README.md) | Usage, gate limits and positive/negative runs of a bulk-added skill |
 | [skills/c2d-case-writing/SKILL.md](./skills/c2d-case-writing/SKILL.md) | You want to see how it works (this is what the agent reads) |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | You want to add a skill or change one |
 | [CHANGELOG.md](./CHANGELOG.md) | Version history |

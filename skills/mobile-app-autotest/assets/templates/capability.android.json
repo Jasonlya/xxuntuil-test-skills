@@ -1,0 +1,14 @@
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:deviceName": "${ANDROID_DEVICE}",
+  "appium:platformVersion": "14",
+  "appium:app": "${APP_APK}",
+  "appium:appPackage": "com.shop.demo",
+  "appium:appActivity": "com.shop.demo.ui.MainActivity",
+  "appium:autoGrantPermissions": true,
+  "appium:disableWindowAnimation": true,
+  "appium:newCommandTimeout": 180,
+  "appium:noReset": true,
+  "appium:systemPort": 8200
+}

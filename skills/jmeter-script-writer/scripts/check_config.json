@@ -1,0 +1,12 @@
+{
+  "require_all": [
+    "<ThreadGroup",
+    "<HTTPSamplerProxy|<HTTPSampler",
+    "<ResponseAssertion|<JSR223Assertion",
+    "CSV_Data_Set_Config|参数化|固定值"
+  ],
+  "forbid": [
+    "HTTP Request 1|example\\.com|TODO"
+  ],
+  "min_case_count": 0
+}

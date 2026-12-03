@@ -4,6 +4,14 @@
 
 ## [未发布]
 
+### 新增（2026-12-03）
+
+- **批量收纳 10 个 QA skill**：文档生成用例、AI 测试工具箱、SQL 分析、日志排查、Bug 分析、App 自动化、JMeter 脚本、质量架构师需求分析、性能报告、PRD 转 XMind。
+  - 全部按合集规范落进 `skills/<name>/`：目录名 == frontmatter `name`，补齐 `displayName` / `version` / `agent_created`，正文增加 When to Use / When NOT to Use / 闸门边界。
+  - 每个 skill 新增 `scripts/check_output.py` + `check_config.json`：零依赖结构闸门，退出码 0 放行、1 阻断；正例放行、最小坏样例阻断均已实测。
+  - 每个 skill 新增 `README.md` 详情页，写清触发词、安装命令、对话触发示例、产物格式、闸门边界与实测记录。
+  - 仓库首页中英技能清单与 `skills-N` 徽章同步更新为 12 个 skill。
+
 ### 破坏性变更
 
 - **`requirement-analysis` v0.2.0 → v0.3.0：产物从「十二段需求模型」改成「四块产物」**（功能点 / 需求用例分析 / 证据 / 待澄清），落盘文件改名 `需求模型.md` → `需求测试分析.md`。

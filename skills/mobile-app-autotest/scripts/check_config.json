@@ -1,0 +1,11 @@
+{
+  "require_all": [
+    "accessibility|content-desc|label",
+    "WebDriverWait|ExpectedConditions|wait",
+    "UiAutomator2|XCUITest|automationName"
+  ],
+  "forbid": [
+    "Thread\\.sleep"
+  ],
+  "min_case_count": 0
+}

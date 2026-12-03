@@ -1,0 +1,13 @@
+{
+  "platformName": "iOS",
+  "appium:automationName": "XCUITest",
+  "appium:deviceName": "${IOS_DEVICE}",
+  "appium:platformVersion": "17",
+  "appium:bundleId": "com.shop.demo",
+  "appium:app": "${APP_IPA}",
+  "appium:autoAcceptAlerts": true,
+  "appium:wdaLaunchTimeout": 120000,
+  "appium:wdaConnectionTimeout": 120000,
+  "appium:newCommandTimeout": 180,
+  "appium:noReset": true
+}
