@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Jasonlya/xxuntuil-test-skills/actions/workflows/check.yml"><img src="https://github.com/Jasonlya/xxuntuil-test-skills/actions/workflows/check.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="./skills/"><img src="https://img.shields.io/badge/skills-12-blue" alt="Skills"></a>
+  <a href="./skills/"><img src="https://img.shields.io/badge/skills-13-blue" alt="Skills"></a>
   <img src="https://img.shields.io/badge/deps-0-brightgreen" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/python-3.8%2B-3776AB" alt="Python 3.8+">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
@@ -42,10 +42,11 @@ Three admission criteria. Miss one and it does not get in: **a fixed output form
 | [qa-architect-requirement-specialist](./skills/qa-architect-requirement-specialist/README.md) | Deep requirement decomposition, state machines, test points and a developer checklist | requirement analysis, PRD decomposition, image requirements | `v0.1.0` |
 | [performance-test-report](./skills/performance-test-report/README.md) | Turn performance screenshots into a structured HTML analysis report | performance test report, load test screenshots | `v0.1.0` |
 | [prd-to-xmind-testcases](./skills/prd-to-xmind-testcases/README.md) | Turn PRDs into Markdown outlines that import cleanly into XMind | PRD to XMind, mind-map test cases | `v0.1.0` |
+| [qb-testset-builder](./skills/qb-testset-builder/README.md) | Test cases and test sets for QuickBuild (design/requirement to frontend code) agent evaluation: design quotas by industry × platform × granularity × difficulty × scenario tag, output import-ready JSON, and machine-check structure, values, duplicates and similarity | Build cases, expand test sets, multi-turn modification cases, modification stress / adversarial / safety sets | `v0.1.0` |
 
 Planned (not written yet, deliberately kept out of the table): test strategy, case review, API contract testing, flaky-test triage.
 
-The bias is **few but solid**. Count is not the goal: every skill must carry a fixed output format, measured results and a machine-checkable gate, or it does not get in. Twelve are included so far, covering requirement analysis, case design, focused triage, automation and reporting. Full rules in [CONTRIBUTING.md](./CONTRIBUTING.md).
+The bias is **few but solid**. Count is not the goal: every skill must carry a fixed output format, measured results and a machine-checkable gate, or it does not get in. Thirteen are included so far, covering requirement analysis, case design, test-set construction, focused triage, automation and reporting. Full rules in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## What a skill looks like
 
@@ -165,6 +166,7 @@ Bulk addition (macOS · Python 3.13 · 2026-12-03):
 | `check_output.py` of the 10 new skills, run on their positive samples | All passed, exit 0 |
 | Same gates, run on minimal bad samples with missing sections / forbidden phrases | All blocked, exit 1 |
 | Full `check_repo.py` across all 12 skills | 0 E / 0 W, index and badge in sync, exit 0 |
+| `qb-testset-builder` gate positive/negative runs and full `check_repo.py` across all 13 skills | Positive passes, negative blocked with 7 errors; full run 0 E / 0 W, exit 0 |
 
 Each skill's own measurements live on its detail page — e.g. [c2d-case-writing's gates and fixtures](./skills/c2d-case-writing/README.md#实测记录) (template passes with zero errors; a broken sample is blocked with 11 errors; all 13 fixtures return 200) and [sql-analysis-workflow's positive/negative runs](./skills/sql-analysis-workflow/README.md#实测记录).
 
@@ -177,6 +179,8 @@ Each skill's own measurements live on its detail page — e.g. [c2d-case-writing
 | [skills/c2d-case-writing/README.md](./skills/c2d-case-writing/README.md) | You want to use that skill; full description and measurements |
 | [skills/sql-analysis-workflow/README.md](./skills/sql-analysis-workflow/README.md) | Usage, gate limits and positive/negative runs of a bulk-added skill |
 | [skills/c2d-case-writing/SKILL.md](./skills/c2d-case-writing/SKILL.md) | You want to see how it works (this is what the agent reads) |
+| [skills/qb-testset-builder/README.md](./skills/qb-testset-builder/README.md) | You want to build QuickBuild evaluation cases; quota dimensions and the gate |
+| [skills/qb-testset-builder/SKILL.md](./skills/qb-testset-builder/SKILL.md) | You want to see its construction rules and workflow |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | You want to add a skill or change one |
 | [CHANGELOG.md](./CHANGELOG.md) | Version history |
 | [LICENSE](./LICENSE) | MIT |

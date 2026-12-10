@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Jasonlya/xxuntuil-test-skills/actions/workflows/check.yml"><img src="https://github.com/Jasonlya/xxuntuil-test-skills/actions/workflows/check.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="./skills/"><img src="https://img.shields.io/badge/skills-12-blue" alt="Skills"></a>
+  <a href="./skills/"><img src="https://img.shields.io/badge/skills-13-blue" alt="Skills"></a>
   <img src="https://img.shields.io/badge/deps-0-brightgreen" alt="零第三方依赖">
   <img src="https://img.shields.io/badge/python-3.8%2B-3776AB" alt="Python 3.8+">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
@@ -42,10 +42,11 @@
 | [qa-architect-requirement-specialist](./skills/qa-architect-requirement-specialist/README.md) | 文本或截图需求的深度解构、状态机、测试点与开发 Checklist。 | 需求分析、PRD 解构、测试点设计、图片需求分析、截图需求、质量架构、风险预判、状态机梳理 | `v0.1.0` |
 | [performance-test-report](./skills/performance-test-report/README.md) | 把压测截图与描述整理成 HTML 性能分析报告。 | 压测截图、性能测试结果、分析性能报告、生成性能报告、性能测试分析 | `v0.1.0` |
 | [prd-to-xmind-testcases](./skills/prd-to-xmind-testcases/README.md) | 从需求文档生成可导入 XMind 的 Markdown 测试用例大纲。 | 读取需求文件并生成测试用例、生成思维导图测试用例、PRD 转 XMind、把需求转成 XMind 大纲 | `v0.1.0` |
+| [qb-testset-builder](./skills/qb-testset-builder/README.md) | 快搭评测用例与测试集构造：按行业 × 平台 × 粒度 × 难度 × 场景标签设计配额，产出可直接导入的 JSON，并机判结构、取值、重复与相似度 | 造用例、扩充测试集、多轮修改用例、修改压测集、对抗集、安全集 | `v0.1.0` |
 
 规划中（还没写，不列进上表）：测试策略、用例审查、接口契约测试、flaky 治理。
 
-合集的设计取向是**少而硬**。数量不是目标——每个 skill 都得带固定产物、实测记录和能机判的闸门，否则宁可不收。目前收录 12 个，覆盖需求分析、用例设计、专项排查、自动化与报告。新增一个的完整规矩见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+合集的设计取向是**少而硬**。数量不是目标——每个 skill 都得带固定产物、实测记录和能机判的闸门，否则宁可不收。目前收录 13 个，覆盖需求分析、用例设计、测试集构造、专项排查、自动化与报告。新增一个的完整规矩见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 一个 skill 长什么样
 
@@ -165,6 +166,7 @@ skill 以 Markdown 指令 + 相对路径引用 + 按需运行的标准库脚本�
 | 10 个新增 skill 的 `check_output.py` 跑各自正例 | 全部放行，退出码 0 |
 | 同上跑缺段落 / 命中禁用词的最小坏样例 | 全部阻断，退出码 1 |
 | 12 个 skill 全量 `check_repo.py` | 0 E / 0 W，索引与徽章同步，退出码 0 |
+| `qb-testset-builder` 闸门正反例 + 13 个 skill 全量 `check_repo.py` | 正向 0 错放行、负向 7 错阻断；全量 0 E / 0 W，退出码 0 |
 
 各 skill 自己的实测记录在它的详情页里，比如 [c2d-case-writing 的闸门与图源实测](./skills/c2d-case-writing/README.md#实测记录)（模板 0 错放行 / 坏样例 11 错阻断 / 13 个图源 curl 全部 200）和 [sql-analysis-workflow 的正反例验证](./skills/sql-analysis-workflow/README.md#实测记录)。
 
@@ -177,6 +179,8 @@ skill 以 Markdown 指令 + 相对路径引用 + 按需运行的标准库脚本�
 | [skills/c2d-case-writing/README.md](./skills/c2d-case-writing/README.md) | 想用这个 skill，看完整说明与实测 |
 | [skills/sql-analysis-workflow/README.md](./skills/sql-analysis-workflow/README.md) | 看批量新增 skill 的用法、闸门边界与正反例记录 |
 | [skills/c2d-case-writing/SKILL.md](./skills/c2d-case-writing/SKILL.md) | 想直接看它怎么干活（Agent 读的就是这份） |
+| [skills/qb-testset-builder/README.md](./skills/qb-testset-builder/README.md) | 想造快搭评测用例，看配额维度与闸门 |
+| [skills/qb-testset-builder/SKILL.md](./skills/qb-testset-builder/SKILL.md) | 想看这个 skill 的构造规则与工作流 |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | 想加一个 skill 或改现有内容 |
 | [CHANGELOG.md](./CHANGELOG.md) | 查版本变更 |
 | [LICENSE](./LICENSE) | MIT |
